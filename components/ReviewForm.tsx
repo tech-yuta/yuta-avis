@@ -66,12 +66,23 @@ export default function ReviewForm() {
       {/* Star rating */}
       <div>
         <label className="block text-sm font-semibold text-gray-700 mb-2 text-center">
-          Comment évaluez-vous notre restaurant ? <span className="text-red-500">*</span>
+          Comment s'est passée votre visite aujourd'hui ? <span className="text-red-500">*</span>
         </label>
         <StarRating value={form.rating} onChange={(r) => setForm((p) => ({ ...p, rating: r }))} />
       </div>
 
       {/* Review */}
+      <div className="text-sm text-gray-500 mb-1 text-center font-mono">
+        <p className="font-bold">
+          Un problème, une remarque ou une suggestion ?
+        </p>
+        <p>
+          📞 Hotline Direction : <a href="tel:0605504060" className="text-orange-500 hover:underline">06 05 50 40 60</a>
+        </p>
+        <p>
+          Chaque message est lu avec attention et nous faisons notre maximum pour offrir la meilleure expérience possible.
+        </p>
+      </div>
       <div>
         <label htmlFor="review" className="block text-sm font-semibold text-gray-700 mb-1">
           Votre commentaire <span className="text-red-500">*</span>
@@ -82,7 +93,7 @@ export default function ReviewForm() {
           rows={4}
           value={form.review}
           onChange={handleChange}
-          placeholder="Partagez votre expérience sur la cuisine, le service, l'ambiance..."
+          placeholder="Que pourrions-nous améliorer pour rendre votre prochaine visite encore meilleure ?"
           className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none"
         />
       </div>
@@ -146,7 +157,7 @@ export default function ReviewForm() {
         disabled={loading}
         className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-semibold py-3 rounded-xl transition-colors"
       >
-        {loading ? 'Envoi en cours...' : 'Envoyer mon avis'}
+        {loading ? 'Partager en cours...' : 'Partager mon expérience'}
       </button>
     </form>
   )

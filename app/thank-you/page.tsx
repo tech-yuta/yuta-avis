@@ -50,15 +50,17 @@ function ThankYouContent() {
   return (
     <main className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-stone-100 px-6 py-10 text-center">
       <img className='mx-auto' fetchPriority="high" decoding="async" width="100" height="100" src="https://luna-restaurant.fr/wp-content/uploads/2026/01/Logo-luna.png" alt="Logo de Luna Street Food Viet"></img>
-      {/* Icon & title */}
-      <div className="text-5xl mb-4">{isHighRating ? '🎉' : '🙏'}</div>
       <h1 className="text-2xl font-bold text-gray-800 mb-2">
-        {isHighRating ? 'Merci beaucoup !' : 'Merci pour votre retour !'}
+        ❤️ Merci pour votre retour !
       </h1>
-      <p className="text-gray-500 text-sm mb-6">
-        {isHighRating
-          ? 'Nous sommes ravis que vous ayez passé un bon moment. Partagez votre avis pour aider d\'autres clients !'
-          : 'Nous ferons tout notre possible pour nous améliorer et mieux vous accueillir.'}
+      <p className="text-gray-500 text-sm mb-3">
+        Votre message a bien été reçu et sera lu avec attention par notre équipe.
+      </p>
+      <p className="text-gray-500 text-sm mb-3">
+        LUNA est un jeune restaurant vietnamien ouvert depuis février 2026. Chaque avis nous aide à améliorer et à faire découvrir notre cuisine à de nouveaux clients.
+      </p>
+      <p className="text-gray-500 text-sm mb-3 font-bold">
+        Si vous souhaitez nous donner un petit coup de pouce, nous serions très reconnaissants si vous pouviez partager votre expérience sur Google.
       </p>
 
       {/* Stars display */}
@@ -91,7 +93,10 @@ function ThankYouContent() {
           </button>
 
           <p className="text-xs text-gray-400">Collez-le (Ctrl+V) sur Google, Facebook ou Instagram ci-dessous</p>
+        </div>
+      )}
 
+      <div className="flex flex-col gap-3 mt-6">
           {/* Google Maps */}
           {GOOGLE_PLACE_ID && (
             <a
@@ -131,7 +136,6 @@ function ThankYouContent() {
             </a>
           )}
         </div>
-      )}
 
       {/* Back link */}
       <Link
